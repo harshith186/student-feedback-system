@@ -6,66 +6,101 @@
     <style>
         body{
             font-family: Arial;
-            width: 70%;
-            margin: auto;
+            margin: 20px;
+            background-color:#f4f4f4;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
         }
 
         h1{
             text-align:center;
+            color:blue;
         }
 
-        input,textarea{
+        input, textarea{
             width:100%;
             padding:10px;
-            margin:10px 0;
+            margin-top:10px;
         }
 
         button{
+            background:green;
+            color:white;
             padding:10px 20px;
+            border:none;
+            cursor:pointer;
         }
 
-        .card{
-            border:1px solid #ccc;
-            margin-top:10px;
+        .feedback{
+            margin-top:20px;
+            border:1px solid #ddd;
             padding:10px;
+            border-radius:5px;
+        }
+
+        footer{
+            text-align:center;
+            margin-top:20px;
         }
     </style>
 </head>
 
 <body>
 
+<div class="container">
+
 <h1>Student Feedback System</h1>
+
+<p>
+Submit your valuable feedback about classes,
+faculty and laboratory facilities.
+</p>
 
 <form method="POST">
 
-    <input type="text"
-           name="name"
-           placeholder="Student Name"
-           required>
+<input type="text"
+       name="name"
+       placeholder="Enter Student Name"
+       required>
 
-    <textarea
-           name="feedback"
-           placeholder="Enter Feedback"
-           required></textarea>
+<textarea
+       name="feedback"
+       placeholder="Enter Feedback"
+       required></textarea>
 
-    <button type="submit">
-        Submit Feedback
-    </button>
+<button type="submit">
+Submit Feedback
+</button>
 
 </form>
 
-<hr>
-
-<h2>Submitted Feedbacks</h2>
+<h2>Student Feedback Records</h2>
 
 {% for item in feedbacks %}
 
-<div class="card">
-    <strong>{{ item.name }}</strong><br>
-    {{ item.feedback }}
+<div class="feedback">
+
+<b>Name:</b> {{ item.name }}<br><br>
+
+<b>Feedback:</b><br>
+{{ item.feedback }}
+
 </div>
 
 {% endfor %}
+
+<footer>
+    <hr>
+    Developed using Flask + Docker + Jenkins
+</footer>
+
+</div>
 
 </body>
 </html>
