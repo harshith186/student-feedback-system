@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Feedback System</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            width: 70%;
+            margin: auto;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        input,textarea{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            padding:10px 20px;
+        }
+
+        .card{
+            border:1px solid #ccc;
+            margin-top:10px;
+            padding:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Student Feedback System</h1>
+
+<form method="POST">
+
+    <input type="text"
+           name="name"
+           placeholder="Student Name"
+           required>
+
+    <textarea
+           name="feedback"
+           placeholder="Enter Feedback"
+           required></textarea>
+
+    <button type="submit">
+        Submit Feedback
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Submitted Feedbacks</h2>
+
+{% for item in feedbacks %}
+
+<div class="card">
+    <strong>{{ item.name }}</strong><br>
+    {{ item.feedback }}
+</div>
+
+{% endfor %}
+
+</body>
+</html>
