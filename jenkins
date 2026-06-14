@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t student-feedback .'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                bat '''
+                docker stop student-feedback-container 2>nul
+                docker rm student-feedback-container 2>nul
+
+                docker run -d --name student-feedback-container -p 5000:5000 student-feedback
+                '''
+            }
+        }
+    }
+}
